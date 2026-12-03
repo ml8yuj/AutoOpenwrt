@@ -17,7 +17,7 @@
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
 
 # ==========================================================
-# F7005MV3 定制：只编本机 + Docker + U 盘存储
+# F7005MV3 定制：只编本机 + Docker + U 盘/移动硬盘存储
 # 执行时机：zte.config 已 mv 为 .config 之后，make defconfig 之前
 # ==========================================================
 
@@ -47,7 +47,11 @@ CONFIG_PACKAGE_runc=y
 CONFIG_PACKAGE_luci-app-dockerman=y
 CONFIG_PACKAGE_luci-i18n-dockerman-zh-cn=y
 
-# ---------- U 盘分区 / 挂载工具 ----------
+# ---------- USB 3.0 支持（3.0 口必须，否则只认 2.0） ----------
+CONFIG_PACKAGE_kmod-usb3=y
+CONFIG_PACKAGE_kmod-usb-dwc3=y
+
+# ---------- U 盘 / 移动硬盘 分区挂载工具 ----------
 CONFIG_PACKAGE_luci-app-diskman=y
 CONFIG_PACKAGE_parted=y
 CONFIG_PACKAGE_usbutils=y
@@ -55,4 +59,4 @@ CONFIG_PACKAGE_usbutils=y
 CFGEOF
 
 echo "==== F7005MV3 custom config injected ===="
-grep -E 'CONFIG_PACKAGE_(docker|dockerd|containerd|runc)' .config
+grep -E 'CONFIG_PACKAGE_(docker|dockerd|containerd|runc|kmod-usb3)' .config
